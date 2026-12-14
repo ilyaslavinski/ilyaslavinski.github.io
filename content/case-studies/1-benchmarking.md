@@ -45,6 +45,14 @@ Establishing baseline metrics would enable data-driven prioritization of enginee
 
 Teams needed numbers they could compare over time, so each feature was tested as a scenario-based task with completion, time-on-task and a 5-point post-task rating (EQR). Numbers alone wouldn’t say *why* a feature failed, so every session also included an in-depth interview. Testing in public instances rather than a lab kept the scenarios realistic; that meant working with Legal and Policy to clear a path that had blocked earlier studies.
 
+
+<!-- FIGURE: uncomment and drop the image into static/images/. Keep alt text specific; redact anything confidential.
+<figure>
+  <img src="images/benchmark-scorecard.png" alt="Benchmark scorecard: task completion rate and post-task ease rating for each of the 8 safety features, VR and mobile side by side" width="1360" height="850">
+  <figcaption>Benchmark scorecard: completion and ease (EQR) by feature and platform. Feature names generalized.</figcaption>
+</figure>
+-->
+
 ## Methodology details
 
 ### Who was involved
@@ -88,6 +96,7 @@ Findings informed an experiment that changed voice-chat defaults for new and ret
 Public-instance testing methodology and EQR-based benchmarking adopted as the standard for future product evaluations.
 
 ### Accelerated decision-making
+**75%**
 AI-assisted analysis **reduced synthesis time by 75%** (2 weeks → 2 days), enabling product teams to move faster.
 
 ## Reflections

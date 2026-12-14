@@ -15,7 +15,7 @@ Readers skim: every case study must make problem, role, methods and impact clear
 - `content/site.yaml`: name, role, credentials line, intro, About (2 paragraphs, ≤120 words, summarized from LinkedIn), contact, headline figures.
 - `content/case-studies/N-slug.md`: one per case study; the filename number sets the order.
   Front matter: slug, project (1/2/3 = colour), title, short (nav label), kicker, subtitle, card, tags, glance.
-- `static/`: copied into `site/` as is (style.css, future images).
+- `static/`: copied into `site/` as is (style.css, images/ for figures).
 - `Ilya_Slavinski_Portfolio.pdf` (project root): the downloadable PDF, named by `pdf:` in site.yaml. The build copies it into `site/` and stops with an error if it is missing.
 - `templates/hero.svg`: home page affinity-map illustration (has a title/desc for screen readers).
 
@@ -32,12 +32,20 @@ Case study page order: header (title, subtitle, facts line from `type`/`company`
 Recruiter-friendly structure follows the UX Planet "10 UX portfolio examples" checklist: intro with location, 2–4 relevant case studies,
 plain-language titles (no jargon like "integrity features"), breadcrumbs, sticky nav, back to top, related case studies, clear contact.
 
-## Design decisions
-- Identity carried over from the PDF deck: deep navy (#0f172a), white, one colour per project:
-  P1 blue #1d4ed8, P2 green #065f46, P3 violet #6d28d9. These are darker than the deck's colours so white text passes WCAG AA.
-- Type: Source Serif 4 (800) for headings, Inter for body. Body 16.5px, line length ≤ ~44em.
-- Light and dark mode via `light-dark()`; both must pass contrast.
-- No icons-as-decoration clutter, no emoji, no gradients; cards are flat with 14px radius.
+## Design decisions (editorial system, all pages share static/style.css)
+- Look: a well-designed research report. Warm off-white, near-black text, hairline rules, no boxes or coloured cards.
+- Tokens (in :root): bg #F7F5F0, text #1A1A18, secondary #4F4C46, muted labels #5C5A55, hairline #DDD8CD,
+  strong rule #1A1A18 above each major section, link underline #B9B3A6 (offset 4px).
+- ONE accent #7A2E22, used only for: hero eyebrow, project numbers (01/02/03), link hover, active TOC item, research-question numbers.
+- Fonts: Newsreader (400/500, italic for "Learning" lines) for headings, titles, big numbers, About; Source Sans 3 (400/600) for body/UI.
+  Headings weight 400, tight tracking (-0.015em) on large sizes. Small labels: 14px/600/uppercase/0.14em, muted.
+- Layout: content max 1040px, 48px side padding (24px under 720px). Case studies: sticky "On this page" (hidden < 900px)
+  + 680px reading column, body 18px/1.65, section headings 32px.
+- Home rows and "More case studies" share project_rows(): number, title, `summary`, `meta`, one `key` number (front matter).
+- Impact items may open with a bold-only line (e.g. `**8 clients**`): shown as a 40px key number.
+- Figures: `<figure><img src="images/…"><figcaption>` in a case study's Markdown; images go in static/images/.
+  Each case study has a commented-out example figure in "Why these methods".
+- Light theme only.
 
 ## Tone
 First person, plain and specific. Lead with the decision the research changed. Numbers exactly as in the source PDF

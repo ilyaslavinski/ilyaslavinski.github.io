@@ -19,10 +19,8 @@ CONTENT = ROOT / "content"
 OUT = ROOT / "site"
 
 esc = html.escape
-FONTS = ("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;"
-         "8..60,800&family=Inter:wght@400;500;600;700&display=swap")
-HOME_FONTS = ("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500"
-              "&family=Source+Sans+3:wght@400;600&display=swap")
+FONTS = ("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400"
+         "&family=Source+Sans+3:wght@400;600&display=swap")
 
 
 def md(text):
@@ -55,37 +53,51 @@ def read_case(path):
 
 # ---------- shared page parts ----------
 
-def nav(site, cases, current=None):
-    links = [f'<li><a href="index.html#work">Work</a></li>', '<li><a href="index.html#about">About</a></li>']
-    for c in cases:
-        cur = ' aria-current="page"' if c["slug"] == current else ""
-        links.append(f'<li class="opt"><a href="{c["slug"]}.html"{cur}>{esc(c["short"])}</a></li>')
-    links.append('<li><a href="#contact">Contact</a></li>')
+def site_header(site, home=False):
+    pre = "" if home else "index.html"
     return f"""<a class="skip" href="#content">Skip to content</a>
-<nav class="nav" aria-label="Main"><div class="wrap">
-  <a class="me" href="index.html">{esc(site["name"])}</a>
-  <ul>{''.join(links)}</ul>
-</div></nav>"""
-
-
-ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>'
+<header class="site-head"><div class="wrap">
+  <a class="name" href="index.html">{esc(site["name"])}</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="{pre}#work">Work</a></li>
+    <li><a href="{pre}#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="{esc(site["pdf"])}" download>Portfolio PDF</a></li>
+  </ul></nav>
+</div></header>"""
 
 
 def contact(site):
-    return f"""<section class="contact band" id="contact" aria-labelledby="contact-h"><div class="wrap">
-  <h2 id="contact-h">{esc(site["contact_title"])}</h2>
-  <p>{esc(site["contact_text"])}</p>
-  <div class="cta">
-    <a class="btn pri" href="mailto:{esc(site["email"])}">Email me</a>
-    <a class="btn sec" href="{esc(site["linkedin"])}" rel="noopener">LinkedIn</a>
-    <a class="btn sec" href="{esc(site["pdf"])}" download>{ICON_DL}Download PDF</a>
-  </div>
-  <p class="addr">{esc(site["email"])} · {esc(site["linkedin"].split("//")[-1].removeprefix("www."))}</p>
-</div></section>
-<footer>© {site.get("year", 2026)} {esc(site["name"])}</footer>"""
+    h = site["home"]
+    mail = esc(site["email"]); li_url = esc(site["linkedin"])
+    return f"""<section class="sec contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
+  <h2 id="contact-h">{esc(h["contact_title"])}</h2>
+  <p class="line">{esc(h["contact_line"])}</p>
+  <ul class="links">
+    <li><a href="mailto:{mail}">{mail}</a></li>
+    <li><a href="{li_url}" rel="noopener">LinkedIn</a></li>
+    <li><a href="{esc(site["pdf"])}" download>Portfolio PDF</a></li>
+  </ul>
+</div></section>"""
 
 
-def page(site, title, desc, body, script="", css="case.css", fonts=FONTS, body_class=""):
+def footer(site):
+    return f'<footer class="site-foot"><div class="wrap">© {site.get("year", 2026)} {esc(site["name"])}</div></footer>'
+
+
+def project_rows(cases):
+    return "".join(f"""<li><a class="row" href="{c["slug"]}.html">
+      <span class="num" aria-hidden="true">{c["project"]:02d}</span>
+      <span class="main">
+        <span class="title">{esc(c["title"])}</span>
+        <span class="sum">{esc(c["summary"])}</span>
+        <span class="meta">{esc(c["meta"])}</span>
+      </span>
+      <span class="key"><span class="val">{esc(str(c["key"]["value"]))}</span><span class="lbl">{esc(c["key"]["label"])}</span></span>
+    </a></li>""" for c in cases)
+
+
+def page(site, title, desc, body, script=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -98,10 +110,10 @@ def page(site, title, desc, body, script="", css="case.css", fonts=FONTS, body_c
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}">
-<link rel="stylesheet" href="{css}">
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="style.css">
 </head>
-<body{f' class="{body_class}"' if body_class else ""}>
+<body>
 {body}
 {script}
 </body>
@@ -113,28 +125,10 @@ def page(site, title, desc, body, script="", css="case.css", fonts=FONTS, body_c
 
 def build_home(site, cases):
     h = site["home"]
-    li_url = esc(site["linkedin"]); mail = esc(site["email"]); pdf = esc(site["pdf"])
+    li_url = esc(site["linkedin"]); mail = esc(site["email"])
     eyebrow = esc(site["role"]) + (f' · {esc(site["location"])}' if site.get("location") else "")
-    rows = "".join(f"""<li><a class="row" href="{c["slug"]}.html">
-      <span class="num" aria-hidden="true">{i:02d}</span>
-      <span class="main">
-        <span class="title">{esc(c["title"])}</span>
-        <span class="sum">{esc(c["summary"])}</span>
-        <span class="meta">{esc(c["meta"])}</span>
-      </span>
-      <span class="key"><span class="val">{esc(str(c["key"]["value"]))}</span><span class="lbl">{esc(c["key"]["label"])}</span></span>
-    </a></li>""" for i, c in enumerate(cases, 1))
     about = "".join(f"<p>{esc(p)}</p>" for p in site.get("about", []))
-    body = f"""<a class="skip" href="#content">Skip to content</a>
-<header class="site-head"><div class="wrap">
-  <a class="name" href="index.html">{esc(site["name"])}</a>
-  <nav aria-label="Main"><ul>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="{pdf}" download>Portfolio PDF</a></li>
-  </ul></nav>
-</div></header>
+    body = f"""{site_header(site, home=True)}
 <main id="content">
 <section class="hero" aria-labelledby="hero-h"><div class="wrap">
   <p class="eyebrow">{eyebrow}</p>
@@ -149,31 +143,29 @@ def build_home(site, cases):
 </div></section>
 <section class="sec" id="work" aria-labelledby="work-h"><div class="wrap">
   <h2 class="label" id="work-h">Selected work</h2>
-  <ol class="rows">{rows}</ol>
+  <ol class="rows">{project_rows(cases)}</ol>
 </div></section>
 <section class="sec about" id="about" aria-labelledby="about-h"><div class="wrap">
   <h2 class="label" id="about-h">About</h2>
   <div class="txt">{about}</div>
 </div></section>
-<section class="sec contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
-  <h2 id="contact-h">{esc(h["contact_title"])}</h2>
-  <p class="line">{esc(h["contact_line"])}</p>
-  <ul class="links">
-    <li><a href="mailto:{mail}">{mail}</a></li>
-    <li><a href="{li_url}" rel="noopener">LinkedIn</a></li>
-    <li><a href="{pdf}" download>Portfolio PDF</a></li>
-  </ul>
-</div></section>
+{contact(site)}
 </main>
-<footer class="site-foot"><div class="wrap">© {site.get("year", 2026)} {esc(site["name"])}</div></footer>"""
+{footer(site)}"""
     desc = f'{site["name"]}, {site["role"]}. {h["headline"]} {h["dek"]}'
-    return page(site, f'{site["name"]}, {site["role"]}', desc, body,
-                css="style.css", fonts=HOME_FONTS, body_class="home")
+    return page(site, f'{site["name"]}, {site["role"]}', desc, body)
 
 
 # ---------- case study ----------
 
-REFL_ICON = {"went well": "✓", "could improve": "↻", "differently": "→"}
+KEY_LINE = re.compile(r"^\*\*([^*]+)\*\*\s*\n", re.S)  # an Impact item may open with a bold-only line: its key number
+
+
+def prose_html(text):
+    out = md(text)
+    # "> **Challenge.** text" -> indented paragraph with a small label
+    return re.sub(r"<blockquote>\s*<p><strong>([^<]+?)\.?</strong>\s*",
+                  r'<blockquote class="aside"><p class="label">\1</p><p>', out)
 
 
 def render_section(s):
@@ -185,23 +177,26 @@ def render_section(s):
     if kind == "methodology details":
         rows = "".join(f"<div><dt>{esc(t)}</dt><dd>{md_inline(b)}</dd></div>" for t, b in s["items"])
         hint = ", ".join(t.lower() for t, _ in s["items"])
-        return f"""<section {attrs}>{h}<details><summary><span>{esc(hint[0].upper() + hint[1:])}</span></summary>
+        return f"""<section {attrs}>{h}<details><summary>{esc(hint[0].upper() + hint[1:])}</summary>
 <dl class="specs">{rows}</dl></details></section>"""
     if kind in ("main insights", "insights"):
         lis = "".join(f"<li><h3>{esc(t)}</h3>{md(b)}</li>" for t, b in s["items"])
-        return f'<section class="ins" {attrs}>{h}<ul class="grid">{lis}</ul></section>'
+        return f'<section class="ins" {attrs}>{h}<ul class="pairs">{lis}</ul></section>'
     if kind == "impact":
-        lis = "".join(f"<li><h3>{esc(t)}</h3>{md(b)}</li>" for t, b in s["items"])
-        return f'<section class="impact" {attrs}>{h}<ul class="grid">{lis}</ul></section>'
+        lis = []
+        for t, b in s["items"]:
+            m = KEY_LINE.match(b + "\n")
+            key = f'<p class="kv">{esc(m.group(1))}</p>' if m else ""
+            body = b[m.end():] if m else b
+            lis.append(f"<li>{key}<h3>{esc(t)}</h3>{md(body)}</li>")
+        return f'<section class="impact" {attrs}>{h}<ul class="pairs">{"".join(lis)}</ul></section>'
     if kind == "reflections":
         lis = []
         for t, b in s["items"]:
             label, _, name = t.partition(": ")
-            icon = next((v for k, v in REFL_ICON.items() if k in label.lower()), "")
-            lis.append(f'<li><small><span aria-hidden="true">{icon}</span> {esc(label)}</small>'
-                       f'<h3>{esc(name or label)}</h3>{md(b)}</li>')
-        return f'<section class="refl" {attrs}>{h}<ul class="grid">{"".join(lis)}</ul></section>'
-    return f'<section class="prose" {attrs}>{h}{md(s["text"])}</section>'
+            lis.append(f'<li><p class="label">{esc(label)}</p><h3>{esc(name or label)}</h3>{md(b)}</li>')
+        return f'<section class="refl" {attrs}>{h}<ul class="cols">{"".join(lis)}</ul></section>'
+    return f'<section class="prose" {attrs}>{h}{prose_html(s["text"])}</section>'
 
 
 TOC_JS = """<script>{
@@ -211,46 +206,45 @@ const tocObserver=new IntersectionObserver(es=>{for(const e of es){if(!e.isInter
   for(const l of links){l.classList.remove('on');l.removeAttribute('aria-current')}
   const a=byId.get(e.target.id);if(a){a.classList.add('on');a.setAttribute('aria-current','location')}}},
   {rootMargin:'-25% 0px -65% 0px'});
-document.querySelectorAll('.main>section[id]').forEach(s=>tocObserver.observe(s));
+document.querySelectorAll('.article>section[id]').forEach(s=>tocObserver.observe(s));
 }</script>"""
 
 
 def build_case(site, cases, i):
     c = cases[i]
-    tags = "".join(f"<li>{esc(str(t))}</li>" for t in c.get("tags", []))
-    glance = "".join(f"<div><dt>{esc(k)}</dt><dd>{md_inline(v)}</dd></div>" for k, v in c["glance"].items())
+    parts = [p.strip() for p in c["meta"].split("·")]
+    facts = [parts[0]] + ([str(c["date"])] if c.get("date") else []) + parts[1:]
+    if c.get("company"):
+        facts.insert(1, str(c["company"]))
+    glance = "".join(f'<div><dt class="label">{esc(k)}</dt><dd>{md_inline(v)}</dd></div>' for k, v in c["glance"].items())
     toc = "".join(f'<li><a href="#{s["id"]}">{esc(s["title"])}</a></li>' for s in c["sections"])
     sections = "".join(render_section(s) for s in c["sections"])
     others = [o for o in cases if o is not c]
-    more = "".join(f"""<li><a class="pc p{o["project"]}" href="{o["slug"]}.html">
-      <small>Project {o["project"]} · {esc(o["kicker"])}</small><h3>{esc(o["title"])}</h3>
-      <p>{esc(o["card"])}</p><em>Read case study <span aria-hidden="true">→</span></em></a></li>""" for o in others)
-    facts = " · ".join(esc(str(c[k])) for k in ("type", "company", "date") if c.get(k))
-    body = f"""{nav(site, cases, c["slug"])}
-<main id="content" class="p{c["project"]}">
-<header class="cs-head band" id="top"><div class="wrap">
-  <p class="crumb"><a href="index.html#work">Work</a> / Project {c["project"]} · {esc(c["kicker"])}</p>
+    body = f"""{site_header(site)}
+<main id="content">
+<header class="cs-head" id="top"><div class="wrap">
+  <p class="label crumb"><a href="index.html#work">Work</a> <span aria-hidden="true">/</span> Project {c["project"]:02d}</p>
   <h1>{esc(c["title"])}</h1>
-  <p>{esc(c["subtitle"])}</p>
-  {f'<p class="facts">{facts}</p>' if facts else ""}
-  <ul class="tags" aria-label="Study facts">{tags}</ul>
+  <p class="dek">{esc(c["summary"])}</p>
+  <p class="facts">{" · ".join(esc(f) for f in facts)}</p>
 </div></header>
-<section class="glance band" aria-labelledby="glance-h"><div class="wrap">
-  <h2 id="glance-h">At a glance</h2>
+<section class="sec glance" aria-labelledby="glance-h"><div class="wrap">
+  <h2 class="label" id="glance-h">At a glance</h2>
   <dl>{glance}</dl>
 </div></section>
-<div class="cs-body band"><div class="wrap">
-  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol>{toc}</ol></nav>
-  <div class="main">{sections}<p class="totop"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p></div>
+<div class="cs-body"><div class="wrap">
+  <nav class="toc" aria-labelledby="toc-h"><h2 class="label" id="toc-h">On this page</h2><ol>{toc}</ol></nav>
+  <article class="article">{sections}<p class="totop"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p></article>
 </div></div>
-<section class="more band" aria-labelledby="more-h"><div class="wrap">
-  <h2 id="more-h">More case studies</h2>
-  <ul class="cards">{more}</ul>
+<section class="sec" aria-labelledby="more-h"><div class="wrap">
+  <h2 class="label" id="more-h">More case studies</h2>
+  <ol class="rows">{project_rows(others)}</ol>
 </div></section>
+{contact(site)}
 </main>
-{contact(site)}"""
+{footer(site)}"""
     title = f'{c["title"]}: {site["name"]}, {site["role"]}'
-    return page(site, title, c["subtitle"], body, TOC_JS)
+    return page(site, title, c["summary"], body, TOC_JS)
 
 
 def main():
@@ -265,8 +259,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    for f in (ROOT / "static").iterdir():
-        shutil.copy(f, OUT / f.name)
+    shutil.copytree(ROOT / "static", OUT, dirs_exist_ok=True)
     shutil.copy(pdf, OUT / pdf.name)
     (OUT / "index.html").write_text(build_home(site, cases), encoding="utf-8")
     for i, c in enumerate(cases):

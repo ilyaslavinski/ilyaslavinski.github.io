@@ -43,6 +43,14 @@ Understanding how monetary sanctions create distinct burdens for poor users woul
 
 Interviews captured what people experienced and the trade-offs they made; courtroom observation showed how the system actually ran, including what people were and weren’t told. Each method checked the other: user narratives revealed patterns observation alone couldn’t, and observation grounded what users reported. Because this was one site in an 8-state study, a shared, collaboratively built codebook in NVivo kept the analysis comparable across teams.
 
+
+<!-- FIGURE: uncomment and drop the image into static/images/. Keep alt text specific; redact anything confidential.
+<figure>
+  <img src="images/lfo-journey.png" alt="Journey map of a defendant's legal financial obligations, from sentencing through payment plans, missed payments and added penalties, with time and money costs at each step" width="1360" height="760">
+  <figcaption>Journey map: how fines, fees and court time accumulate for someone who can’t pay. Composite, no individual is identifiable.</figcaption>
+</figure>
+-->
+
 ## Methodology details
 
 ### Who was involved
@@ -86,6 +94,7 @@ Proposed eliminating poverty penalties, scaling fines to income via day-fine mod
 Proposed remote fulfillment of court responsibilities, worker-friendly docket scheduling, mobile court programs that bring services to communities, and public (non-privatized) payment systems.
 
 ### Contributed to multi-state policy research
+**8 states**
 Findings published in the **Journal of Contemporary Criminal Justice**. Contributed to a broader 8-state study informing ongoing legal challenges and reform efforts in states including NJ, CA, AR, and MS.
 
 ## Reflections

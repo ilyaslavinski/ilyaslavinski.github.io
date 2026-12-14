@@ -43,6 +43,14 @@ Understanding leader perspectives would enable more effective communication stra
 
 The survey already showed *what* citizens wanted; the open question was *how* leaders argue for funding, which a closed-ended instrument can’t capture. Semi-structured interviews kept the conversations comparable across 15 leaders while leaving room to follow their own language. A hybrid coding approach did the same in analysis: deductive codes tied findings back to the research questions, and inductive codes caught themes I hadn’t anticipated, such as leaders framing CX as operational efficiency.
 
+
+<!-- FIGURE: uncomment and drop the image into static/images/. Keep alt text specific; redact anything confidential.
+<figure>
+  <img src="images/codebook.png" alt="Hybrid codebook: deductive codes from the three research questions on the left, inductive themes that emerged from the interviews on the right" width="1360" height="900">
+  <figcaption>Hybrid codebook: deductive codes from the research questions alongside emergent inductive themes.</figcaption>
+</figure>
+-->
+
 ## Methodology details
 
 ### Who was involved
@@ -77,6 +85,7 @@ The most effective digital transformations happen when leaders build cross-agenc
 ## Impact
 
 ### Informed investment strategy for 8 government clients
+**8 clients**
 Findings directly advised government clients on technology adoption and organizational change management. Research notes helped analysts guide clients in justifying CX investments.
 
 ### Created an actionable measurement framework
