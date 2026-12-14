@@ -1,0 +1,47 @@
+# Home page and site-wide settings. Edit freely, then run: python build.py
+
+name: Ilya Slavinski
+role: UX Researcher
+# Optional: where you're based and/or remote preference, e.g. "New York · open to remote".
+location:
+# Small secondary line under the role in the home page hero.
+credentials: Previously Meta Reality Labs and Gartner · PhD, Sociology, UT Austin
+email: ilya.slavinski@gmail.com
+linkedin: https://www.linkedin.com/in/ilya-slavinski
+# The PDF in the project root that every "Download PDF" link points to. Replace that file to update it.
+pdf: Ilya_Slavinski_Portfolio.pdf
+
+intro: >-
+  I run mixed-methods research that changes what teams build, from usability
+  benchmarks in VR to interviews with government IT leaders in 60 countries
+  and 490 hours of courtroom ethnography.
+
+# Headline numbers on the home page. "project" picks the colour (1, 2 or 3).
+figures:
+  - { value: "8", label: "safety features benchmarked across VR and mobile", project: 1 }
+  - { value: "75%", label: "faster synthesis with AI-assisted analysis (2 weeks → 2 days)", project: 1 }
+  - { value: "60", label: "countries in the global citizen experience study", project: 2 }
+  - { value: "4,670", label: "survey respondents, triangulated with 15 leader interviews", project: 2 }
+  - { value: "121", label: "in-depth interviews with people carrying criminal legal debt", project: 3 }
+  - { value: "490 h", label: "of courtroom ethnography across Texas and New York", project: 3 }
+
+# Home page "About" section: two short paragraphs, 120 words max in total.
+about:
+  - >-
+    I turn complex questions about people and systems into insights that drive
+    decisions. Most recently I was a Qualitative UX Researcher at Meta Reality
+    Labs, leading mixed-methods studies of safety features across VR and mobile.
+    Before that, at Gartner, I researched digital services with government
+    leaders in 60 countries, pairing interviews with large-scale survey data.
+  - >-
+    My PhD in Sociology from UT Austin trained me in qualitative and
+    quantitative methods, including ethnography, in-depth interviews and
+    statistical analysis, and my research on criminal justice has been published
+    and has informed policy reform. As a professor I also taught research
+    methods. I’m looking for research roles where rigorous methods solve
+    problems that matter, in tech, policy or social impact.
+
+contact_title: Let’s talk research
+contact_text: >-
+  I’m open to UX research roles. Reach out by email or connect on LinkedIn.
+  I’m happy to walk through any of these studies in more depth.
