@@ -21,6 +21,8 @@ OUT = ROOT / "site"
 esc = html.escape
 FONTS = ("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;"
          "8..60,800&family=Inter:wght@400;500;600;700&display=swap")
+HOME_FONTS = ("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500"
+              "&family=Source+Sans+3:wght@400;600&display=swap")
 
 
 def md(text):
@@ -83,7 +85,7 @@ def contact(site):
 <footer>© {site.get("year", 2026)} {esc(site["name"])}</footer>"""
 
 
-def page(site, title, desc, body, script=""):
+def page(site, title, desc, body, script="", css="case.css", fonts=FONTS, body_class=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,10 +98,10 @@ def page(site, title, desc, body, script=""):
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="{css}">
 </head>
-<body>
+<body{f' class="{body_class}"' if body_class else ""}>
 {body}
 {script}
 </body>
@@ -110,48 +112,63 @@ def page(site, title, desc, body, script=""):
 # ---------- home ----------
 
 def build_home(site, cases):
-    hero_svg = (ROOT / "templates" / "hero.svg").read_text(encoding="utf-8")
-    figs = "".join(
-        f'<li class="p{f["project"]}"><b>{esc(f["value"])}</b><span>{esc(f["label"])}</span></li>'
-        for f in site["figures"])
-    cards = "".join(f"""<li><a class="pc p{c["project"]}" href="{c["slug"]}.html">
-      <small>Project {c["project"]} · {esc(c["kicker"])}</small>
-      <h3>{esc(c["title"])}</h3>
-      <p>{esc(c["card"])}</p>
-      <em>Read case study <span aria-hidden="true">→</span></em></a></li>""" for c in cases)
-    about = ""
-    if site.get("about"):
-        paras = "".join(f"<p>{esc(p)}</p>" for p in site["about"])
-        about = f"""<section class="about band" id="about" aria-labelledby="about-h"><div class="wrap">
-  <h2 id="about-h">About</h2>
-  <div class="txt">{paras}</div>
-</div></section>"""
-    body = f"""{nav(site, cases)}
-<main id="content">
-<header class="hero band"><div class="wrap">
-  <div>
-    <h1>{esc(site["name"])}</h1>
-    <p class="role">{esc(site["role"])}{" · " + esc(site["location"]) if site.get("location") else ""}</p>
-    {f'<p class="creds">{esc(site["credentials"])}</p>' if site.get("credentials") else ""}
-    <p class="lede">{esc(site["intro"])}</p>
-    <div class="cta">
-      <a class="btn pri" href="#work">See case studies</a>
-      <a class="btn sec" href="{esc(site["linkedin"])}" rel="noopener">LinkedIn</a>
-      <a class="btn sec" href="{esc(site["pdf"])}" download>{ICON_DL}PDF</a>
-    </div>
-  </div>
-  <div class="art">{hero_svg}</div>
+    h = site["home"]
+    li_url = esc(site["linkedin"]); mail = esc(site["email"]); pdf = esc(site["pdf"])
+    eyebrow = esc(site["role"]) + (f' · {esc(site["location"])}' if site.get("location") else "")
+    rows = "".join(f"""<li><a class="row" href="{c["slug"]}.html">
+      <span class="num" aria-hidden="true">{i:02d}</span>
+      <span class="main">
+        <span class="title">{esc(c["title"])}</span>
+        <span class="sum">{esc(c["summary"])}</span>
+        <span class="meta">{esc(c["meta"])}</span>
+      </span>
+      <span class="key"><span class="val">{esc(str(c["key"]["value"]))}</span><span class="lbl">{esc(c["key"]["label"])}</span></span>
+    </a></li>""" for i, c in enumerate(cases, 1))
+    about = "".join(f"<p>{esc(p)}</p>" for p in site.get("about", []))
+    body = f"""<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="name" href="index.html">{esc(site["name"])}</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="{pdf}" download>Portfolio PDF</a></li>
+  </ul></nav>
 </div></header>
-<section class="figs band" aria-label="Research at a glance"><ul class="wrap">{figs}</ul></section>
-<section class="idx band" id="work" aria-labelledby="work-h"><div class="wrap">
-  <h2 id="work-h">Selected work</h2>
-  <ul class="cards">{cards}</ul>
+<main id="content">
+<section class="hero" aria-labelledby="hero-h"><div class="wrap">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1 id="hero-h">{esc(h["headline"])}</h1>
+  <p class="dek">{esc(h["dek"])}</p>
+  {f'<p class="creds">{esc(site["credentials"])}</p>' if site.get("credentials") else ""}
+  <ul class="links">
+    <li><a href="#work">Selected work <span aria-hidden="true">↓</span></a></li>
+    <li><a href="mailto:{mail}">Email</a></li>
+    <li><a href="{li_url}" rel="noopener">LinkedIn</a></li>
+  </ul>
 </div></section>
-{about}
+<section class="sec" id="work" aria-labelledby="work-h"><div class="wrap">
+  <h2 class="label" id="work-h">Selected work</h2>
+  <ol class="rows">{rows}</ol>
+</div></section>
+<section class="sec about" id="about" aria-labelledby="about-h"><div class="wrap">
+  <h2 class="label" id="about-h">About</h2>
+  <div class="txt">{about}</div>
+</div></section>
+<section class="sec contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
+  <h2 id="contact-h">{esc(h["contact_title"])}</h2>
+  <p class="line">{esc(h["contact_line"])}</p>
+  <ul class="links">
+    <li><a href="mailto:{mail}">{mail}</a></li>
+    <li><a href="{li_url}" rel="noopener">LinkedIn</a></li>
+    <li><a href="{pdf}" download>Portfolio PDF</a></li>
+  </ul>
+</div></section>
 </main>
-{contact(site)}"""
-    desc = f'{site["name"]}, {site["role"]}. {site["intro"]}'
-    return page(site, f'{site["name"]}, {site["role"]}', desc, body)
+<footer class="site-foot"><div class="wrap">© {site.get("year", 2026)} {esc(site["name"])}</div></footer>"""
+    desc = f'{site["name"]}, {site["role"]}. {h["headline"]} {h["dek"]}'
+    return page(site, f'{site["name"]}, {site["role"]}', desc, body,
+                css="style.css", fonts=HOME_FONTS, body_class="home")
 
 
 # ---------- case study ----------

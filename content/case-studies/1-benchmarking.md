@@ -11,6 +11,10 @@ kicker: VR & mobile
 subtitle: Mixed-methods usability testing with in-depth qualitative interviews across VR and mobile platforms.
 card: Mixed-methods usability testing and in-depth interviews across VR and mobile platforms (N=21).
 tags: [Usability testing, In-depth interviews, Post-task surveys, N=21, 5 weeks]
+# Home page row: one-sentence summary, meta line, and one key number.
+summary: Benchmarked how easily people find and use safety tools, giving teams baseline metrics to prioritize fixes.
+meta: In-house product research · Usability testing, interviews, surveys · N=21
+key: { value: "75%", label: "faster synthesis with AI-assisted analysis" }
 glance:
   Problem: A large social VR platform had no baseline usability metrics for its safety controls, so teams couldn’t prioritize fixes or track progress.
   My role: Lead researcher, end to end, working with PM, Engineering, Design, Data Science, Legal and Policy.

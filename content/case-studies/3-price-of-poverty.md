@@ -11,6 +11,10 @@ kicker: Policy research
 subtitle: In-depth interviews and ethnographic fieldwork examining how fines, fees, and legal financial obligations disproportionately burden low-income users.
 card: Interviews and courtroom ethnography on how fines and fees burden low-income people (N=121).
 tags: [In-depth interviews, Courtroom ethnography, NVivo, N=121, 490 hours]
+# Home page row: one-sentence summary, meta line, and one key number.
+summary: Showed how fines, fees and court time fall hardest on people who can’t pay.
+meta: Academic policy research · Interviews, courtroom ethnography · N=121
+key: { value: "490 h", label: "of courtroom ethnography in Texas and New York" }
 glance:
   Problem: Fines and fees are the most common U.S. criminal penalty, yet little research showed how indigency systems fail the people who can’t pay.
   My role: Led interviews and courtroom observation in Texas and New York within an 8-state study; co-developed the codebook.

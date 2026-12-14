@@ -11,6 +11,10 @@ kicker: Government CX
 subtitle: Mixed-methods research with government IT leaders to justify continued investment in digital services.
 card: Mixed-methods research with government IT leaders across 60 countries (N=15 interviews, N=4,670 survey).
 tags: [Semi-structured interviews, Survey triangulation, Hybrid coding, 60 countries, 8 weeks]
+# Home page row: one-sentence summary, meta line, and one key number.
+summary: Explained how government leaders justify investment in digital services, which a large survey alone couldn’t show.
+meta: Consulting research · Interviews triangulated with a survey · N=15 interviews, 4,670 survey
+key: { value: "8", label: "government clients advised on CX investment" }
 glance:
   Problem: Agencies lacked evidence to justify CX funding, and a 4,670-person survey couldn’t explain how leaders make that case internally.
   My role: Supported survey design, then designed and led the qualitative phase end to end.
